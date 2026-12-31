@@ -79,11 +79,11 @@ try {
     has('offers', 'All about egg', $html); has('its plain name', 'BloxentEgg', $html, false); has('kit', 'Get all 2', $html); has('no empty kit part', 'nowhere', $html, false);
     is('search', [true, false], [str_contains($h = $page()->set('search', 'milk')->html(), 'All about milk'), str_contains($h, 'All about egg')]);
     has('script in search', '<script>1', $page()->set('search', '"><script>1')->html(), false);
-    $page()->call('get', 'egg'); $now = done(); is('got', ['done', '1.0.0', true, ['in']], [$now['state'], version('BloxentEgg'), on('BloxentEgg'), eggs()]); has('says so', '1.0.0 is in and on', text($now));
+    $page()->call('bring', 'egg'); $now = done(); is('got', ['done', '1.0.0', true, ['in']], [$now['state'], version('BloxentEgg'), on('BloxentEgg'), eggs()]); has('says so', '1.0.0 is in and on', text($now));
     is('closed to others', ['0700', false], [substr(sprintf('%o', fileperms(Desk::folder())), -4), is_file(Desk::folder().'/job.json')]);
     is('files to read', ['0755', '0644'], [substr(sprintf('%o', fileperms('/app/extensions/Others/BloxentEgg')), -4), substr(sprintf('%o', fileperms('/app/extensions/Others/BloxentEgg/BloxentEgg.php')), -4)]);
-    $page()->call('get', 'egg'); is('not twice', 1, count(Desk::points())); $page()->call('get', 'bread'); is('nothing unknown', 1, count(Desk::points()));
-    $page()->call('get', 'rack'); has('server', 'Set it up under Servers', text(done())); is('no row made up', null, on('BloxentRack')); has('set up', 'Not set up', $page()->html());
+    $page()->call('bring', 'egg'); is('not twice', 1, count(Desk::points())); $page()->call('bring', 'bread'); is('nothing unknown', 1, count(Desk::points()));
+    $page()->call('bring', 'rack'); has('server', 'Set it up under Servers', text(done())); is('no row made up', null, on('BloxentRack')); has('set up', 'Not set up', $page()->html());
     offer('egg', '1.1.0', zip('BloxentEgg', '1.1.0', $egg)); has('new', '1.0.0 to 1.1.0', $page()->html());
     $page()->call('updateAll'); $now = done(); is('updated', ['done', '1.1.0', ['in', 'from 1.0.0']], [$now['state'], version('BloxentEgg'), eggs()]); has('nothing new', 'new version', $page()->html(), false);
 
@@ -93,7 +93,7 @@ try {
         'breaks pages' => ['boot' => "\\Illuminate\\Support\\Facades\\Route::matched(function () { throw new \\Exception('no page'); });"],
     ] as $what => $is) {
         unset($rows['egg-1.2.0']); offer('egg', '1.2.0', zip('BloxentEgg', '1.2.0', $is + $egg)); $many = count(Desk::points());
-        $page()->call('get', 'egg'); $now = done(); is("$what: back", ['failed', '1.1.0', true, $many], [$now['state'], version('BloxentEgg'), on('BloxentEgg'), count(Desk::points())]); has("$what: says so", 'It is as it was before', text($now)); has("$what: on the page", 'Not all of it worked', $page()->html());
+        $page()->call('bring', 'egg'); $now = done(); is("$what: back", ['failed', '1.1.0', true, $many], [$now['state'], version('BloxentEgg'), on('BloxentEgg'), count(Desk::points())]); has("$what: says so", 'It is as it was before', text($now)); has("$what: on the page", 'Not all of it worked', $page()->html());
     }
     offer('milk', '1.0.1', zip('BloxentMilk', '1.0.1')); $page()->call('kit', 'both'); $now = done(); is('kit brings what is missing', ['done', '1.0.1'], [$now['state'], version('BloxentMilk')]);
     offer('milk', '1.0.2', zip('BloxentMilk', '1.0.2')); $page()->call('updateAll'); $now = done(); is('one bad, one good', ['failed', '1.1.0', '1.0.2'], [$now['state'], version('BloxentEgg'), version('BloxentMilk')]); has('and says so', 'The rest is done', text($now));
@@ -109,9 +109,9 @@ try {
     $first = collect(Desk::points())->firstWhere('words', 'Get Egg')['number']; $page()->callAction('undo', ['database' => false], ['number' => $first]); done(); is('everything after it too', [null, null, null, 0], [version('BloxentEgg'), version('BloxentMilk'), version('BloxentRack', 'Servers'), count(array_filter(Desk::points(), fn ($p) => ! $p['undone']))]);
 
     // What must not get in
-    Schema::dropIfExists('t_eggs'); $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', $egg)); file_put_contents("$web/egg-1.0.0.zip", zip('BloxentEgg', '1.0.0', ['boot' => '$x = 1;'])); $page()->call('get', 'egg'); has('another file', 'not the listed one', text(done())); is('not in', null, version('BloxentEgg'));
-    offer('egg', '1.0.0', zip('BloxentEgg', '0.9.0')); $page()->call('get', 'egg'); has('another version', 'the list says 1.0.0', text(done()));
-    unlink("$web/egg-1.0.0.zip"); $page()->call('get', 'egg'); has('nothing there', 'could not be downloaded', text(done()));
+    Schema::dropIfExists('t_eggs'); $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', $egg)); file_put_contents("$web/egg-1.0.0.zip", zip('BloxentEgg', '1.0.0', ['boot' => '$x = 1;'])); $page()->call('bring', 'egg'); has('another file', 'not the listed one', text(done())); is('not in', null, version('BloxentEgg'));
+    offer('egg', '1.0.0', zip('BloxentEgg', '0.9.0')); $page()->call('bring', 'egg'); has('another version', 'the list says 1.0.0', text(done()));
+    unlink("$web/egg-1.0.0.zip"); $page()->call('bring', 'egg'); has('nothing there', 'could not be downloaded', text(done()));
     $up = function (string $bytes, string $name = 'it.zip') use ($page): string { $page()->callAction('file', ['zip' => UploadedFile::fake()->createWithContent($name, $bytes)]); return text(done()); };
     has('a file', '1.0.0 is in and on', $up(zip('Foreign', '1.0.0', author: 'Somebody'))); is('in', '1.0.0', version('Foreign')); is('no upload left', [], glob(Desk::folder().'/up-*'));
     has('older', 'this is the older', $up(zip('Foreign', '0.9.0', author: 'Somebody'))); has('another author', 'made by Somebody', $up(zip('Foreign', '2.0.0', author: 'Other'))); has('his own', 'belongs to Paymenter', $up(zip('Stripe', '9.0.0', kind: 'Gateways', base: 'Gateway')));
@@ -129,10 +129,10 @@ try {
     foreach (['http://example.com/l.json', 'ftp://x/y', '/etc/passwd', 'http://127.0.0.1.example.com/x'] as $url) { is("not $url", false, Shelf::safe($url)); }
 
     // One that fails in the middle of its tables leaves none behind
-    $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', ['installed' => "$table DB::table('migrations')->insert(['migration' => 't_half', 'batch' => 99]); throw new \\Exception('half way');"])); $page()->call('get', 'egg'); has('half way', 'half way', text(done())); is('no table, no note', [null, 0], [eggs(), DB::table('migrations')->where('migration', 't_half')->count()]);
+    $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', ['installed' => "$table DB::table('migrations')->insert(['migration' => 't_half', 'batch' => 99]); throw new \\Exception('half way');"])); $page()->call('bring', 'egg'); has('half way', 'half way', text(done())); is('no table, no note', [null, 0], [eggs(), DB::table('migrations')->where('migration', 't_half')->count()]);
 
     // Two at once, and cut off
-    $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', ['installed' => "$table sleep(6);", 'uninstalled' => $egg['uninstalled']])); $page()->call('get', 'egg'); usleep(800000); is('at work', ['working', true], [Desk::now()['state'], Desk::busy()]); has('page waits', 'wire:poll', $page()->html());
+    $rows = []; offer('egg', '1.0.0', zip('BloxentEgg', '1.0.0', ['installed' => "$table sleep(6);", 'uninstalled' => $egg['uninstalled']])); $page()->call('bring', 'egg'); usleep(800000); is('at work', ['working', true], [Desk::now()['state'], Desk::busy()]); has('page waits', 'wire:poll', $page()->html());
     $page()->call('check'); is('one at a time', 'Get Egg', Desk::now()['words']);
     for ($n = 0; $n < 60 && ! str_contains(Desk::now()['busy'] ?? '', 'Putting in'); $n++) { usleep(200000); } usleep(1500000);
     exec("ps -o pid,args | grep '[w]ork.php /app' | awk '{print \$1}'", $pids); foreach ($pids as $pid) { posix_kill((int) $pid, 9); } usleep(300000); is('its last question to the shop still runs', true, Desk::busy());
@@ -142,10 +142,12 @@ try {
     $page()->call('check'); $now = done(); has('check', 'Shop opens', text($now)); has('scheduler', 'Scheduler', text($now));
 
     // The page gets a new version of itself, by itself
-    $self = []; foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator('/app/extensions/Others/Bloxent', FilesystemIterator::SKIP_DOTS)) as $f) { $self['Bloxent/'.substr($f->getPathname(), strlen('/app/extensions/Others/Bloxent/'))] = str_replace("version: '1.0.0'", "version: '1.0.1'", file_get_contents($f->getPathname())); }
-    $z = new ZipArchive; $z->open($f = tempnam('/tmp', 'z'), ZipArchive::OVERWRITE); foreach ($self as $path => $content) { $z->addFromString($path, $content); } $z->close(); offer('bloxent', '1.0.1', file_get_contents($f), ['name' => 'Bloxent']); unlink($f);
-    $page()->call('updateAll'); $now = done(); is('itself', ['done', '1.0.1', true], [$now['state'], version('Bloxent'), on('Bloxent')]); $page()->callAction('undo', ['database' => false], ['number' => Desk::points()[0]['number']]); done(); is('and back', '1.0.0', version('Bloxent'));
+    $own = version('Bloxent'); $self = []; foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator('/app/extensions/Others/Bloxent', FilesystemIterator::SKIP_DOTS)) as $f) { $self['Bloxent/'.substr($f->getPathname(), strlen('/app/extensions/Others/Bloxent/'))] = str_replace("version: '$own'", "version: '9.9.9'", file_get_contents($f->getPathname())); }
+    $z = new ZipArchive; $z->open($f = tempnam('/tmp', 'z'), ZipArchive::OVERWRITE); foreach ($self as $path => $content) { $z->addFromString($path, $content); } $z->close(); offer('bloxent', '9.9.9', file_get_contents($f), ['name' => 'Bloxent']); unlink($f);
+    $page()->call('updateAll'); $now = done(); is('itself', ['done', '9.9.9', true], [$now['state'], version('Bloxent'), on('Bloxent')]); $page()->callAction('undo', ['database' => false], ['number' => Desk::points()[0]['number']]); done(); is('and back', $own, version('Bloxent'));
     is('ten are kept', true, count(Desk::points()) <= 10); is('nothing left lying', [], array_merge(glob('/app/extensions/.blx') ?: [], glob(Desk::folder().'/run/*.tar') ?: [], glob(Desk::folder().'/run/err*') ?: [], glob(Desk::folder().'/run/out*') ?: []));
+    // Names Livewire keeps for itself: a button with such a name never sends anything, and only a browser notices
+    foreach (glob('/app/extensions/Others/Bloxent/resources/views/*.blade.php') as $f) is('no kept name in '.basename($f), 0, preg_match('/wire:(click|submit|change)[a-z0-9.]*="(on|el|id|js|get|set|refs|call|hook|watch|dirty|effect|commit|errors|island|upload|entangle|dispatch|intercept)["(]/', file_get_contents($f)));
 } catch (Throwable $e) { $bad++; echo 'STOPPED  ', get_class($e), ' ', Str::limit($e->getMessage(), 600), ' ', basename($e->getFile()), ':', $e->getLine(), "\n", collect(explode("\n", $e->getTraceAsString()))->filter(fn ($l) => str_contains($l, 'bloxent'))->take(3)->implode("\n"), "\n"; } finally {
     done(); clean(); file_put_contents('/app/extensions/Others/Bloxent/Bloxent.php', $mine); $row->settings()->where('key', 'list')->delete();
     foreach (array_reverse($made) as $one) { try { $one instanceof User ? $one->forceDelete() : null; } catch (Throwable) {} } foreach ($made as $one) { try { $one instanceof Role && $one->delete(); } catch (Throwable) {} }

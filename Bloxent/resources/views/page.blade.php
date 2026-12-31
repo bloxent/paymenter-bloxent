@@ -42,7 +42,7 @@
     <section class="bxa-box">
         <div class="bxa-top"><h2>{{ count($fresh) === 1 ? 'One new version' : count($fresh).' new versions' }}</h2>@if (count($fresh) > 1)<x-filament::button size="sm" wire:click="updateAll" :disabled="$still">Update all</x-filament::button>@endif</div>
         <ul class="bxa-list">@foreach ($fresh as $one)<li wire:key="new-{{ $one['id'] }}"><div class="bxa-what"><p class="bxa-name">{{ \Paymenter\Extensions\Others\Bloxent\Shelf::plain($one['name']) }} <small>{{ $one['old'] }} to {{ $one['version'] }}</small></p></div>
-            <div class="bxa-keys">@if ($one['source'])<x-filament::link size="sm" color="gray" :href="$one['source'].'/releases'" target="_blank" rel="noopener">What is new</x-filament::link>@endif<x-filament::button size="sm" :color="count($fresh) > 1 ? 'gray' : 'primary'" wire:click="get('{{ $one['id'] }}')" :disabled="$still">Update</x-filament::button></div></li>@endforeach</ul>
+            <div class="bxa-keys">@if ($one['source'])<x-filament::link size="sm" color="gray" :href="$one['source'].'/releases'" target="_blank" rel="noopener">What is new</x-filament::link>@endif<x-filament::button size="sm" :color="count($fresh) > 1 ? 'gray' : 'primary'" wire:click="bring('{{ $one['id'] }}')" :disabled="$still">Update</x-filament::button></div></li>@endforeach</ul>
     </section>
     @endif
 
@@ -73,7 +73,7 @@
     <section class="bxa-box"><div class="bxa-top"><h2>More for your shop</h2><x-filament::button size="sm" color="gray" wire:click="again">Load the list again</x-filament::button></div>
         @if ($wrong) <p class="bxa-soft">{{ $wrong }}</p> @endif
         <div class="bxa-cards">@foreach ($more as $one)<article class="bxa-card" wire:key="more-{{ $one['id'] }}">@if ($one['icon'])<img src="{{ $one['icon'] }}" alt="" width="44" height="44" class="bxa-icon">@endif<h3 class="bxa-name">{{ \Paymenter\Extensions\Others\Bloxent\Shelf::plain($one['name']) }} <small>{{ $one['version'] }}</small></h3><p class="bxa-soft">{{ $one['description'] }}</p>
-            <div class="bxa-keys">@if ($one['source'])<x-filament::link size="sm" color="gray" :href="$one['source']" target="_blank" rel="noopener">Read more</x-filament::link>@else<span></span>@endif<x-filament::button size="sm" wire:click="get('{{ $one['id'] }}')" :disabled="$still">Get</x-filament::button></div></article>@endforeach</div>
+            <div class="bxa-keys">@if ($one['source'])<x-filament::link size="sm" color="gray" :href="$one['source']" target="_blank" rel="noopener">Read more</x-filament::link>@else<span></span>@endif<x-filament::button size="sm" wire:click="bring('{{ $one['id'] }}')" :disabled="$still">Get</x-filament::button></div></article>@endforeach</div>
     </section>
     @endif
 

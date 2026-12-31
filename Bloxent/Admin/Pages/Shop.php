@@ -143,7 +143,7 @@ class Shop extends Page
         $wishes === [] || $this->go(['do' => 'put', 'words' => $words, 'wishes' => $wishes]);
     }
 
-    public function get(string $id): void
+    public function bring(string $id): void
     {
         $data = $this->getViewData();
         if ($entry = $data['more'][$id] ?? $data['fresh'][$id] ?? null) {
